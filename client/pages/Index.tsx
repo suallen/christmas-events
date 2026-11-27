@@ -8,7 +8,9 @@ import {
   Clock3,
   MapPin,
   Search,
+  Snowflake,
   Sparkles,
+  Star,
 } from "lucide-react";
 
 type Category = "Markets" | "Light trails" | "Family fun";
@@ -33,7 +35,7 @@ const events: Event[] = [
     dates: "26 Nov – 13 Dec 2026",
     category: "Markets",
     description:
-      "A cosy, independent market tucked between Bath’s honey-coloured Georgian streets.",
+      "Discover wooden stalls, twinkly streets and festive treats in Bath’s storybook city centre.",
     image:
       "https://images.pexels.com/photos/37919820/pexels-photo-37919820.jpeg?auto=compress&cs=tinysrgb&w=1000",
     imageAlt: "Pulteney Bridge and Georgian architecture in Bath",
@@ -46,7 +48,7 @@ const events: Event[] = [
     dates: "14 Nov 2026 – 3 Jan 2027",
     category: "Family fun",
     description:
-      "Festive gardens, a traditional market and fairground favourites beneath the Castle.",
+      "Ride the fairground, wander the market and spot sparkling sights beneath the Castle.",
     image:
       "https://images.pexels.com/photos/29957517/pexels-photo-29957517.jpeg?auto=compress&cs=tinysrgb&w=1000",
     imageAlt: "A glowing festive street display after dark",
@@ -60,7 +62,7 @@ const events: Event[] = [
     dates: "19 Nov 2026 – 3 Jan 2027",
     category: "Family fun",
     description:
-      "A big-hearted winter fair with ice skating, live shows, rides and a Bavarian village.",
+      "Choose from rides, ice skating, live shows and all the twinkly fun of a giant winter fair.",
     image:
       "https://images.pexels.com/photos/11920356/pexels-photo-11920356.jpeg?auto=compress&cs=tinysrgb&w=1000",
     imageAlt: "A carousel and fairground lights glowing at night",
@@ -74,7 +76,7 @@ const events: Event[] = [
     dates: "5 Nov – 24 Dec 2026",
     category: "Markets",
     description:
-      "German-inspired gifts, handmade decorations and warming street food in the city centre.",
+      "Follow the lights, spot handmade treasures and tuck into a warming festive treat.",
     image:
       "https://images.pexels.com/photos/29730952/pexels-photo-29730952.jpeg?auto=compress&cs=tinysrgb&w=1000",
     imageAlt: "A traditional Christmas market illuminated at dusk",
@@ -87,7 +89,7 @@ const events: Event[] = [
     dates: "13 Nov 2026 – 3 Jan 2027",
     category: "Light trails",
     description:
-      "Follow a sparkling after-dark trail through Kew’s gardens, with seasonal stops along the way.",
+      "Follow the glowing trail, spot colourful light displays and explore the gardens after dark.",
     image:
       "https://images.pexels.com/photos/15758750/pexels-photo-15758750.jpeg?auto=compress&cs=tinysrgb&w=1000",
     imageAlt: "Colourful lights illuminating a Christmas tree at night",
@@ -101,7 +103,7 @@ const events: Event[] = [
     dates: "6 Nov – 22 Dec 2026",
     category: "Markets",
     description:
-      "A city-wide winter wander across Manchester’s squares, filled with food, gifts and lights.",
+      "Explore festive squares, discover new treats and find a favourite stall on your city adventure.",
     image:
       "https://images.pexels.com/photos/35331880/pexels-photo-35331880.jpeg?auto=compress&cs=tinysrgb&w=1000",
     imageAlt: "Christmas market stalls and festive lights after dark",
@@ -145,12 +147,12 @@ export default function Index() {
             <span>WINTER<span className="brand-dot">.</span>POSTCARD</span>
           </button>
           <nav className="header-nav" aria-label="Main navigation">
-            <button type="button" onClick={scrollToEvents}>The December edit</button>
+            <button type="button" onClick={scrollToEvents}>December adventures</button>
             <span className="header-divider" />
             <span className="header-location"><MapPin size={14} /> United Kingdom</span>
           </nav>
           <button className="header-date" type="button" onClick={scrollToEvents}>
-            DECEMBER 2026 <ChevronDown size={14} />
+            PLAN A DAY OUT <ChevronDown size={14} />
           </button>
         </div>
       </header>
@@ -158,29 +160,31 @@ export default function Index() {
       <section className="hero-section">
         <div className="hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-sparkle"><Sparkles size={13} /></span> A LITTLE SEASONAL INSPIRATION</div>
-            <h1>Make December<br />a little more <em>magical.</em></h1>
+            <div className="eyebrow"><span className="eyebrow-sparkle"><Sparkles size={13} /></span> BIG MAGIC FOR LITTLE ADVENTURERS</div>
+            <h1>Little lights,<br /><em>big</em> December fun.</h1>
             <p className="hero-description">
-              From twinkling city markets to after-dark garden trails, find your kind of festive in the UK.
+              Find twinkly markets, dazzling light trails and rides to remember — merry days out for the whole family.
             </p>
             <button className="hero-cta" type="button" onClick={scrollToEvents}>
-              Explore the events <ArrowDown size={16} />
+              Find your family day out <ArrowDown size={16} />
             </button>
-            <div className="hero-footnote"><span className="hero-footnote-line" /> SIX WINTER DAYS OUT, CURATED FOR YOU</div>
+            <div className="hero-footnote"><span className="hero-footnote-line" /> SIX FESTIVE ADVENTURES ACROSS THE UK</div>
           </div>
           <div className="hero-visual">
             <img
               src="https://images.pexels.com/photos/35331880/pexels-photo-35331880.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Festive market lights glowing after dark"
+              alt="A colourful festive market glowing after dark"
             />
             <div className="hero-image-shade" />
+            <div className="hero-doodles" aria-hidden="true"><Star /><Snowflake /><Sparkles /></div>
             <div className="hero-image-topline"><span>THE UK, AFTER DARK</span><span>01 / 06</span></div>
             <div className="hero-image-caption">
-              <span className="caption-kicker">YOUR WINTER FIELD GUIDE</span>
-              <strong>Good things<br />glow in December.</strong>
-              <span className="caption-location"><MapPin size={13} /> Six places to start</span>
+              <span className="caption-kicker">YOUR FAMILY WINTER MAP</span>
+              <strong>Lights, rides &<br />merry surprises.</strong>
+              <span className="caption-location"><MapPin size={13} /> Six magical places to start</span>
             </div>
             <div className="hero-stamp" aria-hidden="true"><span>DEC</span><strong>26</strong><span>°</span></div>
+            <div className="hero-sticker"><Sparkles size={13} /> LET’S GO!</div>
           </div>
         </div>
         <div className="hero-bottom-rule"><span /> A SEASON TO LOOK FORWARD TO</div>
@@ -189,11 +193,11 @@ export default function Index() {
       <section className="events-section" id="events">
         <div className="events-heading-row">
           <div>
-            <div className="section-kicker"><span /> THE WINTER EDIT · NO. 01</div>
-            <h2>Festive plans,<br /><em>sorted.</em></h2>
+            <div className="section-kicker"><span /> THE FAMILY WINTER ADVENTURE LIST</div>
+            <h2>Pick your<br /><em>festive fun.</em></h2>
           </div>
           <p className="section-intro">
-            Six lovely reasons to wrap up warm. Save a date, pick a city, and let the lights lead the way.
+            Rides, lights, markets and magical city walks. Pick the kind of Christmas adventure your crew will love.
           </p>
           <div className="event-count"><strong>{visibleEvents.length.toString().padStart(2, "0")}</strong><span>EVENTS<br />TO EXPLORE</span></div>
         </div>
@@ -276,7 +280,7 @@ export default function Index() {
             <span>WINTER<span className="brand-dot">.</span>POSTCARD</span>
           </button>
           <span className="footer-line" />
-          <p>Made for the most wonderful time of the year.</p>
+          <p>Good cheer for little and big adventurers.</p>
           <span className="footer-year">UK · 2026</span>
         </div>
       </footer>
